@@ -38,8 +38,44 @@ public class Lista<T>{
         }; 
     }
 
+    public void removerInicio(){
+        if(primeiroNo == null){
+            System.out.println("Lista vazia!");
+        } else {
+            System.out.println(primeiroNo.getDado() + " removido");
+            if(primeiroNo == ultimoNo) {
+                primeiroNo = null;
+                ultimoNo = null;
+            } else {
+                primeiroNo = primeiroNo.getNextNo();
+            }
+        }
+    }
+
     public void addFim(T dado){
         No<T> novoNo = new No<T>(dado);
         ultimoNo.setNextNo(novoNo);
+    }
+
+    public void removerFim(){
+        if(ultimoNo == null){
+            System.out.println("Lista vazia!");
+            return;
+        } else {
+            if(primeiroNo == ultimoNo) {
+                System.out.println(ultimoNo.getDado() + " removido");
+                primeiroNo = null;
+                ultimoNo = null;
+            } else {
+                No<T> aux = primeiroNo;
+
+                while(aux.getNextNo() != ultimoNo){
+                    aux = aux.getNextNo();
+                }
+
+                ultimoNo = aux;
+            }
+        }
+        
     }
 }
