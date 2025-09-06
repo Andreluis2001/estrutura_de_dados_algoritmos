@@ -55,6 +55,7 @@ public class Lista<T>{
     public void addFim(T dado){
         No<T> novoNo = new No<T>(dado);
         ultimoNo.setNextNo(novoNo);
+        ultimoNo = novoNo;
     }
 
     public void removerFim(){
@@ -67,6 +68,7 @@ public class Lista<T>{
                 primeiroNo = null;
                 ultimoNo = null;
             } else {
+                System.out.println(ultimoNo.getDado() + " removido");
                 No<T> aux = primeiroNo;
 
                 while(aux.getNextNo() != ultimoNo){
@@ -74,6 +76,7 @@ public class Lista<T>{
                 }
 
                 ultimoNo = aux;
+                ultimoNo.setNextNo(null);
             }
         }
         
