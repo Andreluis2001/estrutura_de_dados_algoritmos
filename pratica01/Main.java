@@ -1,16 +1,12 @@
 class Main{
     public static void main(String[] args) {
         
-        Pilha<String> pilha1 = new Pilha<String>("Linguages de Programação");
+        Fila<String> fila1 = new Fila<String>("Alunos");
 
-        pilha1.push("Brainfuck");
-        pilha1.push("HolyC");
-        pilha1.push("Chicken");
-        
-        pilha1.pop();
-
-        pilha1.push("Chef");
-        pilha1.push("Julia");
-        pilha1.imprimirPilha();
+        fila1.adicionar("Marta");
+        fila1.adicionar("João");
+        fila1.adicionar("Paulo");
+        fila1.adicionar("Jorge");
+        fila1.imprimirFila();   
     }
 }
