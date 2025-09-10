@@ -20,18 +20,34 @@ public class Pilha<T>{
 
         No<T> aux = topo;
         while(aux != null){
-            System.out.println("Nome { " + aux.getDado() + " }");
+            System.out.println("Dado { " + aux.getDado() + " }");
             aux = aux.getNextNo();
         }
     }
 
     public void push(T dado){
         No<T> novoNo = new No<T>(dado);
+        novoNo.setNextNo(this.topo);
+        this.topo = novoNo;
+    }
+
+    public T pop(){
         if(this.topo == null){
-            this.topo = novoNo;
-        } else {
-            novoNo.setNextNo(this.topo);
-            this.topo = novoNo;
+            System.out.println("Pilha vazia!");
+            return null;
         }
+
+        T temp = topo.getDado();
+        topo = topo.getNextNo();
+        return temp;
+    }
+
+    public T peek(){
+        if(this.topo == null){
+            System.out.println("Pilha vazia!");
+            return null;
+        }
+
+        return topo.getDado();
     }
 }

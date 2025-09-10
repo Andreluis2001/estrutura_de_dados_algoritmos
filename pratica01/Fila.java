@@ -31,6 +31,7 @@ public class Fila<T>{
             return;
         }
 
+        System.out.println("Removido: " + this.primeiroNo.getDado());
         primeiroNo = primeiroNo.getNextNo();
     }
 

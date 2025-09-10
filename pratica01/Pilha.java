@@ -27,21 +27,22 @@ public class Pilha<T>{
 
     public void push(T dado){
         No<T> novoNo = new No<T>(dado);
-        if(this.topo == null){
-            this.topo = novoNo;
-        } else {
-            novoNo.setNextNo(this.topo);
-            this.topo = novoNo;
-        }
+        novoNo.setNextNo(this.topo);
+        this.topo = novoNo;
     }
 
-    public void pop(){
+    public T pop(){
         if(this.topo == null){
             System.out.println("Pilha vazia!");
-            return;
+            return null;
         }
 
-        System.out.println("Removido " + topo.getDado());
+        T temp = top.getDado();
         topo = topo.getNextNo();
+        return temp;
+    }
+
+    public T peek(){
+        return topo.getDado();
     }
 }

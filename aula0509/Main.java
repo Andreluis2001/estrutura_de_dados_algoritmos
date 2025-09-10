@@ -5,6 +5,8 @@ class Main{
 
         pilha1.push("a");
         pilha1.push("b");
+        System.out.println(pilha1.pop());
         pilha1.imprimirPilha();
+
     }
 }
