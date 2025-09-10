@@ -20,7 +20,7 @@ public class Pilha<T>{
 
         No<T> aux = topo;
         while(aux != null){
-            System.out.println("Dado { " + aux.getDado() + " }");
+            System.out.println(aux.toString());
             aux = aux.getNextNo();
         }
     }

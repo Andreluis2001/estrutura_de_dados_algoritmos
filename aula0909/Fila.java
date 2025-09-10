@@ -33,6 +33,9 @@ public class Fila<T>{
 
         T temp = primeiroNo.getDado();
         primeiroNo = primeiroNo.getNextNo();
+        if (primeiroNo == null){
+            ultimoNo = null;
+        }
         return temp;
     }
 
@@ -44,7 +47,7 @@ public class Fila<T>{
 
         No<T> aux = primeiroNo;
         while(aux != null){
-            System.out.println("Dado { " + aux.getDado() + " }");
+            System.out.println(aux.toString());
             aux = aux.getNextNo();
         }
     }

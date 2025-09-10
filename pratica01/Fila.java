@@ -43,7 +43,7 @@ public class Fila<T>{
 
         No<T> aux = primeiroNo;
         while(aux != null){
-            System.out.println("Dado { " + aux.getDado() + " }");
+            System.out.println(aux.toString());
             aux = aux.getNextNo();
         }
     }

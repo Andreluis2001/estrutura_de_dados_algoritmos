@@ -6,13 +6,12 @@ public class Main{
         fila1.adicionar(568);
         fila1.adicionar(879);
         fila1.adicionar(123);
-        fila1.imprimirFila();
         System.out.println("-----------------");
         System.out.println("Removido: " + fila1.remover());
+        System.out.println("Removido: " + fila1.remover());
+        System.out.println("Removido: " + fila1.remover());
+        System.out.println("Removido: " + fila1.remover());
+        System.out.println("Removido: " + fila1.remover());
         fila1.imprimirFila();
-        System.out.println("-----------------");
-        fila1.adicionar(13);
-        fila1.imprimirFila();
-        System.out.println("-----------------");
     }
 }
