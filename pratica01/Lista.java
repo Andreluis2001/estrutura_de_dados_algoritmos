@@ -91,4 +91,17 @@ public class Lista<T>{
         novoNo.setNextNo(aux2);
         novoNo.setPrevNo(aux1);
     }
+
+    public T removeAtIdx(int idx){
+        int i = 0;
+        NoDuplo<T> aux = primeiroNo;
+        while(i != idx){
+            aux = aux.getNextNo();
+            i++;
+        }
+        T temp = aux.getDado();
+        aux.getPrevNo().setNextNo(aux.getNextNo());
+        aux.getNextNo().setPrevNo(aux.getPrevNo());
+        return temp;
+    }
 }
