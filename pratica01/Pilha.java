@@ -13,6 +13,7 @@ public class Pilha<T>{
     }
 
     public void imprimirPilha(){
+        System.out.println("Pilha: " + this.nomePilha);
         if(this.topo == null){
             System.out.println("Pilha vazia!");
             return;
@@ -37,7 +38,7 @@ public class Pilha<T>{
             return null;
         }
 
-        T temp = top.getDado();
+        T temp = topo.getDado();
         topo = topo.getNextNo();
         return temp;
     }

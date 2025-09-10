@@ -25,17 +25,19 @@ public class Fila<T>{
         }
     }
 
-    public void remover(){
+    public T remover(){
         if(this.primeiroNo == null){
             System.out.println("Fila vazia!");
-            return;
+            return null;
         }
 
-        System.out.println("Removido: " + this.primeiroNo.getDado());
+        T temp = primeiroNo.getDado();
         primeiroNo = primeiroNo.getNextNo();
+        return temp;
     }
 
     public void imprimirFila(){
+        System.out.println("Fila: " + this.nomeFila);
         if(this.primeiroNo == null){
             System.out.println("Fila vazia!");
             return;
