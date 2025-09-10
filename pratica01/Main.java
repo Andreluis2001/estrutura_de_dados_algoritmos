@@ -1,19 +1,12 @@
 class Main{
     public static void main(String[] args) {
         
-        Fila<String> fila = new Fila<String>("Alunos");
-        fila.adicionar("Julia");
-        fila.adicionar("Sergio");
-        fila.adicionar("João");
-        fila.imprimirFila();
-        System.out.println("---------------------");
-        System.out.println("Removido: " + fila.remover());
-        System.out.println("---------------------");
-        fila.imprimirFila();
-        System.out.println("---------------------");
-        fila.adicionar("Maria");
-        fila.adicionar("Paulo");
-        fila.imprimirFila();
+        Lista<Integer> list = new Lista<Integer>("integers");
+
+        list.addInicio(1);
+        list.addFim(2);
+        list.addAtIdx(123, 1);
+        list.imprimirLista();
 
     }
 }

@@ -22,17 +22,18 @@ public class Lista<T>{
 
         NoDuplo<T> aux = primeiroNo;
         while(aux != null){
-            System.out.println("Nome { " + aux.getDado() + " }");
+            System.out.println("Dado { " + aux.getDado() + " }");
             aux = aux.getNextNo();
         }
     }
 
     public void addInicio(T dado){
-        No<T> novoNo = new No<T>(dado);
+        NoDuplo<T> novoNo = new NoDuplo<T>(dado);
         if(primeiroNo == null){
             primeiroNo = novoNo;
             ultimoNo = novoNo;
         } else {
+            primeiroNo.setPrevNo(novoNo);
             novoNo.setNextNo(primeiroNo);
             primeiroNo = novoNo;
         }; 
@@ -48,13 +49,15 @@ public class Lista<T>{
                 ultimoNo = null;
             } else {
                 primeiroNo = primeiroNo.getNextNo();
+                primeiroNo.setPrevNo(null);
             }
         }
     }
 
     public void addFim(T dado){
-        No<T> novoNo = new No<T>(dado);
+        NoDuplo<T> novoNo = new NoDuplo<T>(dado);
         ultimoNo.setNextNo(novoNo);
+        novoNo.setPrevNo(ultimoNo);
         ultimoNo = novoNo;
     }
 
@@ -63,22 +66,29 @@ public class Lista<T>{
             System.out.println("Lista vazia!");
             return;
         } else {
+            System.out.println(ultimoNo.getDado() + " removido");
             if(primeiroNo == ultimoNo) {
-                System.out.println(ultimoNo.getDado() + " removido");
                 primeiroNo = null;
                 ultimoNo = null;
             } else {
-                System.out.println(ultimoNo.getDado() + " removido");
-                No<T> aux = primeiroNo;
-
-                while(aux.getNextNo() != ultimoNo){
-                    aux = aux.getNextNo();
-                }
-
-                ultimoNo = aux;
+                ultimoNo = ultimoNo.getPrevNo();
                 ultimoNo.setNextNo(null);
             }
         }
-        
+    }
+
+    public void addAtIdx(T dado, int idx){
+        NoDuplo<T> novoNo = new NoDuplo<T>(dado);
+        int i = 0;
+        NoDuplo<T> aux1 = primeiroNo;
+        while(i != (idx - 1)){
+            aux1 = aux1.getNextNo();
+            i++;
+        }
+        NoDuplo<T> aux2 = aux1.getNextNo();
+        aux1.setNextNo(novoNo);
+        aux2.setPrevNo(novoNo);
+        novoNo.setNextNo(aux2);
+        novoNo.setPrevNo(aux1);
     }
 }
