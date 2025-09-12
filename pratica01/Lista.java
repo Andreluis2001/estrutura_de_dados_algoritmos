@@ -15,15 +15,19 @@ public class Lista<T>{
     }
 
     public void imprimirLista(){
+        System.out.println("Lista: " + this.nomeLista);
         if(primeiroNo == null){
             System.out.println("Lista vazia!");
             return;
         }
 
         NoDuplo<T> aux = primeiroNo;
+        int idx = 1;
         while(aux != null){
-            System.out.println("Dado { " + aux.getDado() + " }");
+            System.out.printf("%d: %s", idx, aux.getDado());
+            System.out.println();
             aux = aux.getNextNo();
+            idx++;
         }
     }
 

@@ -44,9 +44,12 @@ public class Fila<T>{
         }
 
         No<T> aux = primeiroNo;
+        int idx = 1;
         while(aux != null){
-            System.out.println(aux.toString());
+            System.out.printf("%d: %s", idx, aux.toString());
+            System.out.println();
             aux = aux.getNextNo();
+            idx++;
         }
     }
 

@@ -38,6 +38,7 @@ public class NoDuplo<T>{
         this.prevNo = prevNo;
     }
 
+    @Override
     public String toString(){
         return "Dado: {" + getDado() + "}";
     }
