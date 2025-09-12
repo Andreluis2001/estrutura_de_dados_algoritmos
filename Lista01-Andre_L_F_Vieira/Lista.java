@@ -3,15 +3,13 @@ public class Lista<T>{
     private String nomeLista;
     private NoDuplo<T> primeiroNo;
     private NoDuplo<T> ultimoNo;
-
-    public Lista(){
-        this("Lista");
-    }
+    private int tamanhoLista;
 
     public Lista(String nomeLista){
         this.nomeLista = nomeLista;
         this.primeiroNo = null;
         this.ultimoNo = null;
+        this.tamanhoLista = 0;
     }
 
     public void imprimirLista(){
@@ -40,7 +38,8 @@ public class Lista<T>{
             primeiroNo.setPrevNo(novoNo);
             novoNo.setNextNo(primeiroNo);
             primeiroNo = novoNo;
-        }; 
+        };
+        tamanhoLista++; 
     }
 
     public T removerInicio(){
@@ -56,6 +55,7 @@ public class Lista<T>{
             primeiroNo = primeiroNo.getNextNo();
             primeiroNo.setPrevNo(null);
         }
+        tamanhoLista--;
         return temp;
     }
 
@@ -68,7 +68,8 @@ public class Lista<T>{
             ultimoNo.setNextNo(novoNo);
             novoNo.setPrevNo(ultimoNo);
             ultimoNo = novoNo;
-        }   
+        }
+        tamanhoLista++;   
     }
 
     public T removerFim(){
@@ -84,10 +85,15 @@ public class Lista<T>{
             ultimoNo = ultimoNo.getPrevNo();
             ultimoNo.setNextNo(null);
         }
+        tamanhoLista--;
         return temp;
     }
 
     public void addAtIdx(T dado, int idx){
+        if(idx > tamanhoLista){
+            System.out.println("Indice fora do alcance!");
+            return;
+        }
         NoDuplo<T> novoNo = new NoDuplo<T>(dado);
         if(primeiroNo == null){
             primeiroNo = novoNo;
@@ -105,9 +111,14 @@ public class Lista<T>{
         aux2.setPrevNo(novoNo);
         novoNo.setNextNo(aux2);
         novoNo.setPrevNo(aux1);
+        tamanhoLista++;
     }
 
     public T removeAtIdx(int idx){
+        if(idx > tamanhoLista){
+            System.out.println("Indice fora do alcance!");
+            return null;
+        }
         int i = 0;
         NoDuplo<T> aux = primeiroNo;
         while(i != idx){
@@ -117,6 +128,7 @@ public class Lista<T>{
         T temp = aux.getDado();
         aux.getPrevNo().setNextNo(aux.getNextNo());
         aux.getNextNo().setPrevNo(aux.getPrevNo());
+        tamanhoLista--;
         return temp;
     }
 }
