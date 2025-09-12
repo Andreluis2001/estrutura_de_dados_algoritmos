@@ -43,46 +43,57 @@ public class Lista<T>{
         }; 
     }
 
-    public void removerInicio(){
+    public T removerInicio(){
         if(primeiroNo == null){
             System.out.println("Lista vazia!");
+            return null;
+        } 
+        T temp = primeiroNo.getDado();
+        if(primeiroNo == ultimoNo) {
+            primeiroNo = null;
+            ultimoNo = null;
         } else {
-            System.out.println(primeiroNo.getDado() + " removido");
-            if(primeiroNo == ultimoNo) {
-                primeiroNo = null;
-                ultimoNo = null;
-            } else {
-                primeiroNo = primeiroNo.getNextNo();
-                primeiroNo.setPrevNo(null);
-            }
+            primeiroNo = primeiroNo.getNextNo();
+            primeiroNo.setPrevNo(null);
         }
+        return temp;
     }
 
     public void addFim(T dado){
         NoDuplo<T> novoNo = new NoDuplo<T>(dado);
-        ultimoNo.setNextNo(novoNo);
-        novoNo.setPrevNo(ultimoNo);
-        ultimoNo = novoNo;
+        if(primeiroNo == null){
+            primeiroNo = novoNo;
+            ultimoNo = novoNo;
+        } else {
+            ultimoNo.setNextNo(novoNo);
+            novoNo.setPrevNo(ultimoNo);
+            ultimoNo = novoNo;
+        }   
     }
 
-    public void removerFim(){
+    public T removerFim(){
         if(ultimoNo == null){
             System.out.println("Lista vazia!");
-            return;
-        } else {
-            System.out.println(ultimoNo.getDado() + " removido");
-            if(primeiroNo == ultimoNo) {
-                primeiroNo = null;
-                ultimoNo = null;
-            } else {
-                ultimoNo = ultimoNo.getPrevNo();
-                ultimoNo.setNextNo(null);
-            }
+            return null;
         }
+        T temp = ultimoNo.getDado();
+        if(primeiroNo == ultimoNo) {
+            primeiroNo = null;
+            ultimoNo = null;
+        } else {
+            ultimoNo = ultimoNo.getPrevNo();
+            ultimoNo.setNextNo(null);
+        }
+        return temp;
     }
 
     public void addAtIdx(T dado, int idx){
         NoDuplo<T> novoNo = new NoDuplo<T>(dado);
+        if(primeiroNo == null){
+            primeiroNo = novoNo;
+            ultimoNo = novoNo;
+            return;
+        }
         int i = 0;
         NoDuplo<T> aux1 = primeiroNo;
         while(i != (idx - 1)){
