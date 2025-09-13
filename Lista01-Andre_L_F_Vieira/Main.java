@@ -56,6 +56,10 @@ class Main{
 
     public static void main(String[] args) {
         
-        
+        pilha();
+        System.out.println("---------------------------");
+        fila();
+        System.out.println("---------------------------");
+        lista_dupla();
     }
 }

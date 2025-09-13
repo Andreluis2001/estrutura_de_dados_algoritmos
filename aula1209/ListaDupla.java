@@ -27,19 +27,29 @@ public class ListaDupla<T>{
         }
     }
 
-    public void atualizaIndice(){
+    public void atualizaIndice(boolean asc){
 
         NoDuplo<T> aux = primeiroNo;
-        while(aux != null){
-            int idx = aux.getIndice();
-            idx++;
-            aux.setIndice(idx);
-            aux = aux.getProximoNo();
+        if(asc){
+            while(aux != null){
+                int idx = aux.getIndice();
+                idx++;
+                aux.setIndice(idx);
+                aux = aux.getProximoNo();
+            }
+        }else{
+            while(aux != null){
+                int idx = aux.getIndice();
+                idx--;
+                aux.setIndice(idx);
+                aux = aux.getProximoNo();
+            }
         }
+        
     }
     
     public void addInicio(T dado){
-        NoDuplo<T> novoNo = new NoDuplo<T>(dado, 0);
+        NoDuplo<T> novoNo = new NoDuplo<T>(dado);
         if(primeiroNo == null){
             primeiroNo = novoNo;
             ultimoNo = novoNo;
@@ -48,12 +58,29 @@ public class ListaDupla<T>{
             novoNo.setProximoNo(primeiroNo);
             primeiroNo = novoNo;
         }
-        atualizaIndice();
+        atualizaIndice(true);
         this.tamanho++;
     }
 
+    public T removeInicio(){
+        if(primeiroNo == null){
+            System.out.println("Lista vazia!");
+            return null;
+        }
+        T temp = primeiroNo.getDado();
+        primeiroNo = primeiroNo.getProximoNo();
+        if (primeiroNo != null){
+            primeiroNo.setAnteriorNo(null); 
+        } else {
+            ultimoNo = null;
+        }
+        atualizaIndice(false);
+        this.tamanho--;
+        return temp;
+    }
+
     public void addFinal(T dado){
-        NoDuplo<T> novoNo = new NoDuplo<T>(dado, tamanho--);
+        NoDuplo<T> novoNo = new NoDuplo<T>(dado);
         if(primeiroNo == null){
             primeiroNo = novoNo;
             ultimoNo = novoNo;
@@ -63,5 +90,23 @@ public class ListaDupla<T>{
             ultimoNo = novoNo;
         }
         this.tamanho++;
+        ultimoNo.setIndice(tamanho);
+    }
+
+    public T removeFinal(){
+        if(primeiroNo == null){
+            System.out.println("Lista vazia!");
+            return null;
+        }
+        T temp = ultimoNo.getDado();
+        ultimoNo = ultimoNo.getAnteriorNo();
+        if(ultimoNo != null){
+            ultimoNo.setProximoNo(null);
+        }else{
+            primeiroNo = null;
+        }
+        atualizaIndice(false);
+        this.tamanho--; 
+        return temp;
     }
 }
