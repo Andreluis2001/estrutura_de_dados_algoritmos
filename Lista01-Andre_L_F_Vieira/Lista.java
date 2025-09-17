@@ -114,21 +114,4 @@ public class Lista<T>{
         tamanhoLista++;
     }
 
-    public T removeAtIdx(int idx){
-        if(idx > tamanhoLista){
-            System.out.println("Indice fora do alcance!");
-            return null;
-        }
-        int i = 0;
-        NoDuplo<T> aux = primeiroNo;
-        while(i != idx){
-            aux = aux.getNextNo();
-            i++;
-        }
-        T temp = aux.getDado();
-        aux.getPrevNo().setNextNo(aux.getNextNo());
-        aux.getNextNo().setPrevNo(aux.getPrevNo());
-        tamanhoLista--;
-        return temp;
-    }
 }
