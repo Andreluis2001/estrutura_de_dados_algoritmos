@@ -38,6 +38,10 @@ public class Deque<T>{
         }
         
     }
+
+    public T peekInicio(){
+        return primeiroNo.getDado();
+    }
     
     public void addInicio(T dado){
         NoDuplo<T> novoNo = new NoDuplo<T>(dado);
@@ -69,6 +73,10 @@ public class Deque<T>{
         return temp;
     }
 
+    public T peekFinal(){
+        return ultimoNo.getDado();
+    }
+
     public void addFinal(T dado){
         NoDuplo<T> novoNo = new NoDuplo<T>(dado);
         if(primeiroNo == null){
@@ -97,5 +105,14 @@ public class Deque<T>{
         atualizaIndice();
         this.tamanho--; 
         return temp;
+    }
+
+    public int tamanhoDeque(){
+        return this.tamanhoDeque;
+    }
+
+    public void destroiDeque(){
+        primeiroNo = null;
+        ultimoNo = null;
     }
 }

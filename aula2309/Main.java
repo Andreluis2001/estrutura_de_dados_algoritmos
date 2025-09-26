@@ -9,5 +9,7 @@ public class Main{
         deque.addFinal("Cristiano");
         System.out.println("-----------------------");
         deque.imprimirDeque();
+        deque.destroiDeque();
+        deque.imprimirDeque();
     }
 }
